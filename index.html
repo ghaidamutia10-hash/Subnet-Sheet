@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subnet-Sheet — IPv4 Toolkit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <span class="tag">EXP. 03 / PYTHON + FLASK</span>
+        <h1>Subnet <em>Sheet</em></h1>
+      </div>
+      <div class="presets">
+        <button type="button" class="preset-btn" data-cidr="192.168.10.0/24" data-split="26">192.168.10.0/24</button>
+        <button type="button" class="preset-btn" data-cidr="10.0.4.25/22" data-split="24">10.0.4.25/22</button>
+        <button type="button" class="preset-btn" data-cidr="172.16.8.1/28" data-split="">172.16.8.1/28</button>
+      </div>
+    </header>
+
+    <form id="calcForm" class="input-bar">
+      <div class="field grow">
+        <label for="cidrInput">IPV4 / CIDR</label>
+        <input id="cidrInput" type="text" value="192.168.10.0/24" placeholder="e.g. 192.168.1.15/24" required />
+      </div>
+      <div class="field narrow">
+        <label for="splitInput">SPLIT TO /PREFIX (OPTIONAL)</label>
+        <input id="splitInput" type="number" min="1" max="32" value="26" placeholder="26" />
+      </div>
+      <button type="submit" class="run-btn">ANALYZE →</button>
+    </form>
+
+    <p id="errorBanner" class="error-banner hidden"></p>
+
+    <section id="results" class="results">
+      <!-- Summary Spec Grid -->
+      <div class="panel">
+        <div class="panel-head">
+          <span>NETWORK SPECIFICATION</span>
+          <span id="classBadge" class="badge">PRIVATE</span>
+        </div>
+        <div class="spec-grid" id="specGrid"></div>
+      </div>
+
+      <!-- 32-bit Binary Visualizer -->
+      <div class="panel">
+        <div class="panel-head">
+          <span>32-BIT BINARY MAP</span>
+          <span class="bit-legend">
+            <i class="leg net"></i> Network (<span id="netBits">24</span>)
+            <i class="leg host"></i> Host (<span id="hostBits">8</span>)
+          </span>
+        </div>
+        <div class="bit-row-label">IP ADDRESS</div>
+        <div class="bit-grid" id="ipBits"></div>
+        <div class="bit-row-label" style="margin-top:12px;">SUBNET MASK</div>
+        <div class="bit-grid" id="maskBits"></div>
+      </div>
+
+      <!-- Subnet Split Blocks -->
+      <div class="panel" id="splitPanel">
+        <div class="panel-head">
+          <span>SUBNET BLOCKS</span>
+          <span id="splitCount">0 BLOCKS</span>
+        </div>
+        <p id="splitError" class="split-error hidden"></p>
+        <div class="block-bar" id="blockBar"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>SUBNET CIDR</th>
+                <th>USABLE RANGE</th>
+                <th>BROADCAST</th>
+                <th>USABLE HOSTS</th>
+              </tr>
+            </thead>
+            <tbody id="subnetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
